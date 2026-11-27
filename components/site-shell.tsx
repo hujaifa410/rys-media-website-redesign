@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
-import { contact, nav, services } from '@/lib/site-data'
+import { company, contact, nav, services } from '@/lib/site-data'
+import { COOKIE_PREFERENCES_EVENT } from '@/lib/consent'
 
 export function Wordmark({ light = false }: { light?: boolean }) {
   return <Link href="/" className={`wordmark ${light ? 'text-white' : 'text-navy'}`} aria-label="RYS MEDIA home"><span>RYS</span><i />MEDIA</Link>
@@ -26,6 +27,6 @@ export function SiteHeader() {
   </header>
 }
 
-export function SiteFooter() { return <footer className="site-footer"><div className="shell"><div className="footer-top"><div><Wordmark light/><p>Independent business advisory expertise focused on profitability, business value and long-term success.</p></div><div><h3>Navigate</h3>{nav.slice(1).map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><h3>Expertise</h3>{services.map(x=><Link key={x.slug} href={`/services/${x.slug}`}>{x.title}</Link>)}</div><div><h3>Contact</h3><address>{contact.address.map(x=><span key={x}>{x}</span>)}</address><a href={contact.phoneHref}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RYS MEDIA. All rights reserved.</span><div><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms-and-conditions">Terms & Conditions</Link><Link href="/sitemap.xml">Sitemap</Link></div></div></div></footer> }
+export function SiteFooter() { return <footer className="site-footer"><div className="shell"><div className="footer-top"><div><Wordmark light/><p>Independent business advisory expertise focused on profitability, business value and long-term success.</p></div><div><h3>Navigate</h3>{nav.slice(1).map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><h3>Expertise</h3>{services.map(x=><Link key={x.slug} href={`/services/${x.slug}`}>{x.title}</Link>)}</div><div><h3>Contact</h3><address>{contact.address.map(x=><span key={x}>{x}</span>)}</address><a href={`mailto:${contact.email}`}>{contact.email}</a></div></div><div className="footer-company"><p><strong>{company.legalName}</strong> · {company.registration} · Company Registration Number: {company.number}</p></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {company.legalName}. All rights reserved.</span><div><Link href="/privacy-policy">Privacy Policy</Link><Link href="/cookie-policy">Cookie Policy</Link><Link href="/terms-and-conditions">Terms & Conditions</Link><button type="button" className="footer-link-button" onClick={() => window.dispatchEvent(new Event(COOKIE_PREFERENCES_EVENT))}>Cookie Preferences</button><Link href="/sitemap.xml">Sitemap</Link></div></div></div></footer> }
 
 export function ArrowLink({ href, children, light=false }: { href:string; children:React.ReactNode; light?:boolean }) { return <Link className={`arrow-link ${light?'light':''}`} href={href}>{children}<ArrowUpRight /></Link> }

@@ -1,4 +1,26 @@
-export const contact = { phone: '01772 657994', phoneHref: 'tel:+441772657994', email: 'info@rys-media.com', address: ['41 New Hall Lane', 'Preston', 'PR1 5NX'] }
+export const siteUrl = 'https://rys-media.com'
+
+export const contact = {
+  email: 'info@rys-media.com',
+  address: ['Signature House', '63-79 Blackburn Road', 'Bolton', 'BL1 8DW', 'United Kingdom'],
+  addressInline: 'Signature House, 63-79 Blackburn Road, Bolton, BL1 8DW, United Kingdom',
+}
+
+export const company = {
+  legalName: 'RYS Media Ltd',
+  tradingName: 'RYS MEDIA',
+  registration: 'Registered in England and Wales',
+  number: '09427173',
+}
+
+export const enquiryOptions = [
+  'Situation Analysis',
+  'Profit & Capital Value Improvement',
+  'Business Coaching & Training',
+  'Protecting Your Assets',
+  'Developing an Exit Strategy',
+  'General Enquiry',
+]
 
 export const services = [
   { slug: 'situation-analysis', title: 'Situation Analysis', short: 'A clear-eyed understanding of where your business stands, where you want to go and what may stand in the way.', intro: 'We take time to understand the present position of your business and the aspirations you hold for it.', focus: ['Where the business is now', 'Where its owners want to be', 'Business and personal aspirations', 'What owners enjoy — and what frustrates them', 'Challenges to achieving your ambitions'] },
