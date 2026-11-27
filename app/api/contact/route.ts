@@ -18,9 +18,11 @@ function clean(value: unknown, max: number, multiline = false) {
   return text.replace(/[\u202A-\u202E\u2066-\u2069]/g, '').trim().slice(0, max)
 }
 
+// The right-most X-Forwarded-For entry is the one appended by the hosting proxy; earlier entries can be forged by the visitor.
 function clientIp(request: Request) {
   const forwarded = request.headers.get('x-forwarded-for')
-  return forwarded?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown'
+  const proxied = forwarded?.split(',').map((part) => part.trim()).filter(Boolean).pop()
+  return proxied || request.headers.get('x-real-ip') || 'unknown'
 }
 
 function sameOrigin(request: Request) {
