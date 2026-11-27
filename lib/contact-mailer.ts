@@ -59,7 +59,7 @@ async function sendWithResend(enquiry: Enquiry) {
       'Idempotency-Key': randomUUID(),
     },
     body: JSON.stringify({
-      from: `RYS MEDIA Website <${sender()}>`,
+      from: sender().includes('<') ? sender() : `RYS MEDIA Website <${sender()}>`,
       to: [recipient()],
       reply_to: enquiry.email,
       subject,
